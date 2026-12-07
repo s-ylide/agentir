@@ -14,14 +14,14 @@ use crate::session::{Phase, Session};
 pub enum Attention {
     /// Blocked on the owner: nothing moves until they answer.
     NeedsOwner,
+    /// Its run failed: nothing moves until the owner resumes or retries it.
+    Failed,
     /// Busy; nothing to do but watch.
     Working,
     /// Its turn is over; the next prompt is the owner's to give.
     OwnerTurn,
     /// Alive with nothing new.
     Idle,
-    /// Its run failed; worth a look, not urgent.
-    Failed,
     /// Its process is gone.
     Exited,
 }
