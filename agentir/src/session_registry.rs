@@ -40,6 +40,7 @@ pub fn session(entry: &Value) -> Option<Session> {
             started_at: millis(entry, "startedAt"),
             group: None,
             prompt: None,
+            launch_id: None,
         },
         state: State::new(phase, millis(entry, "statusUpdatedAt"), Source::Harness)
             .with_detail(waiting_for.or(status)),

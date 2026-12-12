@@ -26,7 +26,8 @@ pub struct Session {
 }
 
 /// What the session was started for and from. Harness records give the process and directory;
-/// `group` and `prompt` come from whoever launched it, since no harness record keeps them.
+/// `group`, `prompt`, and `launch_id` come from whoever launched it, since no harness record keeps
+/// them.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct Launch {
     pub pid: Option<u32>,
@@ -36,6 +37,9 @@ pub struct Launch {
     pub group: Option<String>,
     /// The prompt it was started with.
     pub prompt: Option<String>,
+    /// Opaque launcher audit/correlation id.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub launch_id: Option<String>,
 }
 
 /// One observation of where a session stands, from one source.
