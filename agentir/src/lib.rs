@@ -1,9 +1,10 @@
 //! agentir: one agent-neutral reading of where an agent session stands, whatever harness runs it.
-//! [`session`] holds the types, [`attention`] what a list shows, [`merge`] how sources combine;
-//! each other module reads one native source into those types, as pure functions over values
+//! [`session`] holds the types, [`live`] what a harness's own port adds to them, [`attention`] what a
+//! list shows, [`merge`] how sources combine; each other module reads one native source into those types, as pure functions over values
 //! already read.
 
 pub mod attention;
+pub mod live;
 pub mod merge;
 pub mod program_status;
 pub mod session;
